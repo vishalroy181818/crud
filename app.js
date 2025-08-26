@@ -1,4 +1,6 @@
+require("dotenv").config();
 const express = require("express");
+
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const path = require("path");
@@ -47,7 +49,7 @@ app.post("/signup", async (req, res) => {
 
     const exist = await Admin.findOne({ email });
     //if (exist) return res.send(" User already exists! <br><a href='/signup.html'>Try Again</a>");
-    if (exist) return res.json({ success: false, message: "User already exists!" });
+    if(exist) return res.json({ success: false, message: "User already exists!" });
 
     const hashedPass = await bcrypt.hash(password, 10);//10 leght password
 
@@ -61,45 +63,9 @@ app.post("/signup", async (req, res) => {
      res.json({ success: false, message: "Error in Signup: " + err });
   }
 });
-//login to health 
 
 
 
-
-
-// app.post("/login", async (req, res) => {
-//   try {
-//     const { email, password } = req.body;
-
-//     if (!email || !password) {
-//       return res.status(400).send("All fields are required");
-//     }
-
-//     const user = await Admin.findOne({ email });
-//     if (!user) {
-//       return res.status(400).send("User not found");
-//     }
-
-//     // yahan error aata hai agar user.password undefined hai
-//     const isMatch = await bcrypt.compare(password, user.password);
-
-//     if (!isMatch) {
-//       return res.status(400).send("Invalid credentials");
-//     }
-//     //login ke bad data store
-//     req.session.user = {
-//       name: user.name,
-//       email: user.email
-//     };
-
-
-//     res.redirect("/index.html");// login hone pr index acces ke lega
-//   } catch (err) {
-//     console.error("Error in Login:", err);
-//     res.status(500).send("Error in Login: " + err.message);// login nhi hua to erro de dega
-//   }
-// });
-//logout
 
 app.post("/login", async (req, res) => {
   try {
@@ -131,7 +97,7 @@ app.post("/login", async (req, res) => {
     res.status(500).send("Error in Login: " + err.message);
   }
 });
-// ✅ Logged in user ka data bhejne ke liye API
+// Logged in user ka data bhejne ke liye API
 app.get("/api/user", (req, res) => {
   if (req.session && req.session.user) {
     res.json(req.session.user);   // session se data bhej rahe hain
