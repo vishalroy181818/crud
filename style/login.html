@@ -14,7 +14,7 @@
      <div id="contenor">
           
       <div id="icon"><i class=" fa-solid fa-user"></i></div> 
-      <div id="hading" >user account</div> 
+      <div id="hading" >log in</div> 
         
       <div id="box">
              <form action="/login" method="POST"> 
@@ -48,6 +48,79 @@
      </div>
  
      
-    
+    <script>
+(function () {
+  const form = document.querySelector('form[action="/login"]') || document.querySelector("form");
+  if (!form) return;
+
+  // Error message ka design (same theme)
+  const style = document.createElement("style");
+  style.textContent = `
+    .login-error{display:flex;align-items:center;gap:10px;margin:2px 0 0;padding:12px 14px;border-radius:14px;
+      font:600 .9rem Figtree,system-ui,sans-serif;color:#FFD9D9;background:rgba(255,107,107,.12);
+      border:1px solid rgba(255,107,107,.5)}
+    .login-error::before{content:"!";flex-shrink:0;display:grid;place-items:center;width:20px;height:20px;
+      border-radius:50%;font-size:.75rem;color:#fff;background:#FF6B6B}
+    @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}
+      60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+    .shake{animation:shake .45s ease-in-out}
+  `;
+  document.head.appendChild(style);
+
+  const btn = form.querySelector('button[type="submit"]') || form.querySelector("button");
+  const anchor = (btn && btn.closest(".input-box")) || btn;
+  const card = form.closest("#contenor") || form;
+
+  let msg = null;
+  function showError(text) {
+    if (!msg) {
+      msg = document.createElement("div");
+      msg.className = "login-error";
+      msg.setAttribute("role", "alert");
+      anchor.before(msg);
+    }
+    msg.textContent = text;
+    card.classList.remove("shake");
+    void card.offsetWidth; // animation dobara chalane ke liye
+    card.classList.add("shake");
+  }
+  function clearError() {
+    if (msg) { msg.remove(); msg = null; }
+  }
+
+  // Dobara type karna shuru karo to error hat jaye
+  form.addEventListener("input", clearError);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // naya page nahi khulega
+    clearError();
+    btn.disabled = true;
+
+    try {
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)),
+      });
+
+      if (res.ok) {
+        // Login sahi hai: server /index.html par bhejta hai
+        window.location.href = res.redirected ? res.url : "/index.html";
+        return;
+      }
+
+      // Galat email ya password
+      form.reset(); // fields khali
+      showError("Invalid user. Email or password is wrong.");
+      const first = form.querySelector("input");
+      if (first) first.focus();
+    } catch (err) {
+      console.error(err);
+      showError("Could not reach the server. Please try again.");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();</script>
 </body>
 </html>

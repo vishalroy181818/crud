@@ -1,65 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Figtree:wght@400;600&display=swap");
+
+* { box-sizing: border-box; }
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-   background-image: url(img5.jpg);
-  
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 120px;
+  font-family: Figtree, system-ui, sans-serif;
+  color: #E9FAF6;
+  background: radial-gradient(120% 90% at 85% 0%, #14606A 0%, #0A3A41 55%, #062A30 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
 }
 
+/* Heartbeat line at the bottom (same as the other pages) */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 90px;
+  opacity: .45;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 50H300L330 50L350 18L380 78L405 50H640L660 50L680 10L715 84L745 50H1200' fill='none' stroke='%237BE8D0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  animation: draw 3.2s .3s ease-out forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
+
+/* Card */
 .card {
-  background: white;
-  padding: 20px 30px;
-  border-radius: 15px;
-  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
-  max-width: 50%;
-  width: 50%;
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  padding: 34px 28px 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(123, 232, 208, .22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* Mint medical-cross tile above the heading */
+.card::before {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 17px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1h3v5.5H15v3H9.5V15h-3V9.5H1v-3h5.5z' fill='%2305302B'/%3E%3C/svg%3E") center / 24px no-repeat,
+    linear-gradient(135deg, #7BE8D0, #12B5A0);
+  box-shadow: 0 10px 24px -8px rgba(18, 181, 160, .75), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+.card h2 {
+  margin: 0 0 14px;
   text-align: center;
-  background-color:transparent;
-    backdrop-filter: blur(20px);
+  font-family: Sora, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  text-transform: capitalize;
 }
 
-h2 {
-  color: yellow;
-  margin-bottom: 15px;
+/* Detail rows: label on the left, value on the right */
+.card p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(123, 232, 208, .14);
+}
+.card p:last-of-type { border-bottom: 0; }
+
+.card b {
+  flex-shrink: 0;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #7BE8D0;
+  text-transform: capitalize;
+}
+.card span {
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  color: #E9FAF6;
 }
 
-input {
-  padding: 10px;
-  width: 80%;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+/* Baby ID as a small mint chip */
+#id {
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #7BE8D0;
+  background: rgba(123, 232, 208, .12);
+  border: 1px solid rgba(123, 232, 208, .3);
 }
+#id:empty { display: none; }
 
-button {
-  padding: 10px 20px;
-  border: none;
-  background: #2980b9;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
+@media (max-width: 480px) {
+  .card { padding: 28px 20px 16px; }
+  .card h2 { font-size: 1.4rem; }
 }
-
-button:hover {
-  background: #1f6391;
-}
-
-p {
-  margin: 8px 0;
-  font-size: 16px;
-  color:white;
-}
-
-a {
-  display: inline-block;
-  margin-top: 15px;
-  color: #2980b9;
-  text-decoration: none;
-  font-weight: bold;
-}
-a:hover {
-  text-decoration: underline;
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  body::after { clip-path: none; }
 }

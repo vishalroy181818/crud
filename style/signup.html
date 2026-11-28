@@ -88,7 +88,7 @@
 <body>
      <div id="contenor">
         <div id="icon"><i class="fa-solid fa-user"></i></div> 
-        <div id="hading">user account</div> 
+        <div id="hading">health registration</div> 
         
         <div id="box">
             <!-- ✅ action aur method hata do, sirf id rakho -->
@@ -115,30 +115,8 @@
         </div>
      </div>
 
-     <script>
-        document.getElementById("signupForm").addEventListener("submit", async (e) => {
-          e.preventDefault(); // ❌ page reload hoga to alert nahi aayega, isliye preventDefault
-
-          const formData = {
-            name: e.target.name.value,
-            email: e.target.email.value,
-            password: e.target.password.value,
-          };
-
-          const res = await fetch("/signup", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(formData),
-          });
-
-          const data = await res.json();
-          alert(data.message); // ✅ ab alert hamesha aayega
-
-          // optional: agar success ho to login page par bhej do
-          if (data.success) {
-            window.location.href = "/login.html";
-          }
-        });
+     <script src="signup.js">
+       
      </script>
 </body>
 </html>

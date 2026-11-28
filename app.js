@@ -36,6 +36,13 @@ app.use(session({
   }
 }));
 
+// ===== NAYA: login check =====
+// Jo route login ke bina nahi khulna chahiye, usme requireLogin lagao
+function requireLogin(req, res, next) {
+  if (req.session && req.session.user) return next();
+  res.status(401).send("Please login first");
+}
+
 //signup to health care
 
 
@@ -126,7 +133,7 @@ app.get("/", (req, res) => {
 });
 
 
-// static files (CSS)
+// static files (CSS) 
 app.use(express.static(path.join(__dirname, "style")));//ye file export krta hai like css
 app.use(express.static(path.join(__dirname, "search")));
 
@@ -152,8 +159,8 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname,"style", "index.html"));
 });
 
-// Save User
-app.post("/save", async (req, res) => {
+// Save User  (baby) -- ab har baby ke saath login user ka email "owner" mein save hota hai
+app.post("/save", requireLogin, async (req, res) => {
   try {
     
     
@@ -165,31 +172,55 @@ app.post("/save", async (req, res) => {
       dob: req.body.dob,
       email: req.body.email,
       date: req.body.date,
-      id: req.body.phone
+      id: req.body.phone,
+      owner: req.session.user.email   // NAYA: kis login user ne ye baby register kiya
     });
     await newUser.save();
     res.send(" Data Saved Successfully! <br><a href='/'>Go Back</a>");
   } catch (err) {
-    res.send(" Error saving data: " + err);
+    res.status(500).send(" Error saving data: " + err);
   }
 });
 
 
-// Search User by Phone
+// NAYA: Login user ke apne recent 5 babies (sabse naya pehle)
+app.get("/my-babies", requireLogin, async (req, res) => {
+  try {
+    const babies = await User.find({ owner: req.session.user.email })
+      .sort({ _id: -1 })
+      .limit(5);
+    res.json(babies);
+  } catch (err) {
+    res.status(500).json({ error: "Could not load babies" });
+  }
+});
+
+
+// Search User by Phone (sirf login user ke apne babies mein)
 
 app.get("/search", async (req, res) => {
   try {
+    if (!req.session || !req.session.user) return res.redirect("/login.html");
+
     const phone = req.query.phone;
-    const user = await User.findOne({ phone: phone });
+    const user = await User.findOne({ phone: phone, owner: req.session.user.email });
 
     if (!user) {
       return res.send(" No user found <br><a href='/'>Go Back</a>");
     }
 
     // Redirect to searchResult.html with query params
-    res.redirect(
-      `./search.html?name=${user.name}&id=${user.phone}&dob=${user.dob}&father=${user.Fname}&mother=${user.Mname}&email=${user.email}&phone=${user.phone}&date=${user.date}`
-    );
+    const params = new URLSearchParams({
+      name: user.name ?? "",
+      id: user.phone ?? "",
+      dob: user.dob ?? "",
+      father: user.Fname ?? "",
+      mother: user.Mname ?? "",
+      email: user.email ?? "",
+      phone: user.phone ?? "",
+      date: user.date ?? ""
+    });
+    res.redirect(`./search.html?${params.toString()}`);
   } catch (err) {
     res.send("Error searching: " + err);
   }

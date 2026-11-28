@@ -6,10 +6,10 @@ const UserSchema = new mongoose.Schema({
   Mname: String,
   dob: String,
   phone: String,
-  email: String,
   date: String,
-  id:String,
+  id: String,
   email: { type: String, unique: true },
+  owner: { type: String, index: true },   // NAYA: login user (admin) ka email jisne ye baby register kiya
   //password: String
 });
 

@@ -1,118 +1,133 @@
- body {
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(to right, #141e30, #243b55);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-       background-image: url("img5.jpg");
-       background-size: cover;
-    }
-    .main-section{
-        height: 50%;
-        width: 30%;
-        /*border: 1px solid yellow;*/
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        justify-content: center;
-        backdrop-filter: blur(50px);
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Figtree:wght@600&display=swap");
 
+* { box-sizing: border-box; }
 
-    }
-    h1 {
-      color: yellow;
-      margin-bottom: 50px;
-      
-    }
-    .button-box {
-      display: flex;
-      gap: 20px;
-    }
-    .button-box a button {
-      background: #3498db;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      font-size: 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    .button-box a button:hover {
-      
-      
-    border: 1px solid yellow;
-    box-shadow: 1px 1px 4px 4px  yellow;
-    color: yellow;
-}
-@media (max-width: 1024px) {
-  .main-section{
-    width: 70%;
-    padding: 20px;
-  }
-
-  button {
-    width: 90%;
-    font-size: 15px;
-  }
+body {
+  margin: 0;
+  font-family: Figtree, system-ui, sans-serif;
+  background: #062A30;
 }
 
-/* Mobile Screens ke liye */
-@media (max-width: 768px) {
-  body {
-    padding: 10px;
-    align-items: flex-start;
-  }
-
-  .main-section {
-    width: 95%;
-    padding: 15px;
-  }
-
-  .main-section h1 {
-    font-size: 22px;
-  }
-
-  .form-box h2 {
-    font-size: 18px;
-  }
-
-  label {
-    font-size: 14px;
-  }
-
-  input {
-    padding: 8px;
-    font-size: 14px;
-  }
-
-  button {
-    width: 100%;
-    font-size: 14px;
-    padding: 10px;
-  }
+/* Hero */
+.main-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(20px, 5vw, 64px);
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 85% 0%, #14606A 0%, #0A3A41 55%, #062A30 100%);
+  color: #E9FAF6;
 }
 
-/* Very Small Screens (like old phones) */
-@media (max-width: 480px) {
-  .main-section h1 {
-    font-size: 18px;
-  }
-
-  .form-box h2 {
-    font-size: 16px;
-  }
-
-  input, button {
-    font-size: 13px;
-    padding: 8px;
-  }
+.main-section h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: Sora, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.08;
 }
 
+/* Heartbeat line at the bottom (draws once on page load) */
+.main-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 90px;
+  opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 50H300L330 50L350 18L380 78L405 50H640L660 50L680 10L715 84L745 50H1200' fill='none' stroke='%237BE8D0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  animation: draw 3.2s .3s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
 
-    
+/* Buttons: top right, Login on left, Signup on right */
+.button-box {
+  position: absolute;
+  top: 20px;
+  right: clamp(20px, 5vw, 64px);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+.button-box a { text-decoration: none; }
+
+.button-box button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  font: 600 .95rem Figtree, system-ui, sans-serif;
+  transition: transform .2s, box-shadow .25s, background .25s;
+}
+.button-box button:active { transform: scale(.97); }
+.button-box button:focus-visible { outline: 3px solid #7BE8D0; outline-offset: 3px; }
+
+/* Login: outline + heartbeat line on hover */
+.button-box a:nth-child(2) button {
+  background: transparent;
+  color: #E9FAF6;
+  border: 1.5px solid rgba(123, 232, 208, .55);
+}
+.button-box a:nth-child(2) button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7H30L36 7L41 1L49 13L55 7H100' fill='none' stroke='%237BE8D0' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .7s ease;
+}
+.button-box a:nth-child(2) button:hover,
+.button-box a:nth-child(2) button:focus-visible { background: rgba(123, 232, 208, .08); }
+.button-box a:nth-child(2) button:hover::after,
+.button-box a:nth-child(2) button:focus-visible::after { clip-path: inset(0 0 0 0); }
+
+/* Signup: mint gradient, plus icon, light sweep on hover */
+.button-box a:nth-child(1) button {
+  border: 0;
+  color: #05302B;
+  background: linear-gradient(135deg, #7BE8D0, #12B5A0);
+  box-shadow: 0 8px 24px -8px rgba(18, 181, 160, .75), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.button-box a:nth-child(1) button::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='9' fill='%2305302B'/%3E%3Cpath d='M8 4.5h2V8h3.5v2H10v3.5H8V10H4.5V8H8z' fill='%237BE8D0'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.button-box a:nth-child(1) button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .65) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.button-box a:nth-child(1) button:hover::after { transform: translateX(120%); transition: transform .8s ease; }
+.button-box a:nth-child(1) button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(18, 181, 160, .9), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+@media (max-width: 560px) {
+  .button-box { top: 16px; gap: 8px; }
+  .button-box button { height: 42px; padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  .main-section::after { clip-path: none; }
+}
